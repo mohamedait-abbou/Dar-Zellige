@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="zellige" data-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reception · Dar Zellige</title>
+  <script src="js/data.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    .kitchen { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    .k-head, .k-actions, .ticket-top, .line, .line-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .k-head, .ticket-top { justify-content: space-between; }
+    .prep { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; padding: 0; list-style: none; }
+    .prep li { padding: 8px 14px; background: var(--sidebar); color: var(--sidebar-ink); border-radius: var(--radius-sm); font-weight: 700; }
+    .prep b { font: 700 1.4rem var(--font-display); margin-right: 6px; }
+    .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .column > h2 { padding-bottom: 8px; border-bottom: 3px solid var(--line-strong); margin-bottom: 14px; }
+    .ticket { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
+    .ticket.is-late { border-top-color: var(--danger); }
+    .ticket.is-late .age { color: var(--danger); font-weight: 800; }
+    .line { justify-content: space-between; padding: 10px 0; border-top: 1px dashed var(--line-strong); }
+    .line-name { font-weight: 700; flex: 1 1 150px; }
+    .line.is-wip .line-name { color: var(--warning); }
+    .line.is-done .line-name { color: var(--ink-3); text-decoration: line-through; }
+    .note { display: block; padding: 4px 8px; margin-top: 4px; background: var(--warning-soft); color: var(--ink); border-radius: 6px; font-size: .85rem; font-weight: 600; }
+    .gate { max-width: 340px; margin: 12vh auto; display: grid; gap: 12px; }
+    .tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .tables .ticket { margin: 0; }
+    [hidden] { display: none !important; }
+    @media (max-width: 900px) { .board { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <form class="gate kitchen" id="gate" hidden>
+    <h1 data-t="title">Reception</h1>
+    <input class="input" id="user" autocomplete="username" aria-label="Username" placeholder="reception" required>
+    <input class="input" id="pass" type="password" autocomplete="current-password" aria-label="Password" placeholder="••••••" required>
+    <p class="login-error" id="error" role="alert"></p>
+    <button class="btn btn-primary" data-t="signIn">Sign in</button>
+    <a href="index.html" data-t="home">Back to portal</a>
+  </form>
+  <main class="kitchen" id="app" hidden>
+    <header class="k-head">
+      <div><h1 data-t="title">Reception</h1><p id="who"></p></div>
+      <div class="k-actions">
+        <button class="btn btn-secondary btn-sm" id="lang" type="button"></button>
+        <button class="btn btn-secondary btn-sm" id="mode" type="button" data-t="mode"></button>
+        <button class="btn btn-ghost btn-sm" id="logout" type="button" data-t="logout"></button>
+      </div>
+    </header>
+    <ul class="prep" id="summary"></ul>
+    <div class="board" id="board"></div>
+    <h2 data-t="tables"></h2>
+    <div class="tables" id="tables"></div>
+  </main>
+  <script src="js/reception.js"></script>
+</body>
+</html>
